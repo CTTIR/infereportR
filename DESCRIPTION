@@ -2,7 +2,7 @@ Package: infereportR
 Type: Package
 Title: Tables, Text and Plot Annotations for Statistical Results
 Version: 0.1.0
-Authors@R: person("Raban", "Heller", , "raban.heller@uni-ulm.de",
+Authors@R: person("R.", "Heller", , "raban.heller@uni-ulm.de",
     role = c("aut", "cre", "cph"))
 Description: Formats finalized statistical results as tables, text and
     optional plot annotations. Results follow the common result contract of
