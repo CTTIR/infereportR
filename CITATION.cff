@@ -4,7 +4,7 @@ type: software
 title: 'infereportR: Tables, Text and Figures for Statistical Results'
 authors:
 - family-names: 'Heller'
-  given-names: 'Raban'
+  given-names: 'R.'
   affiliation: Ulm University
 version: 0.3.0
 doi: 10.5281/zenodo.24426380
