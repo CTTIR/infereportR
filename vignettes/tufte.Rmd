@@ -1,6 +1,6 @@
 ---
 title: "Tufte options: palette, range frames, sparklines and more"
-author: "Raban Heller"
+author: "R. Heller"
 output: rmarkdown::html_vignette
 vignette: >
   %\VignetteIndexEntry{Tufte options: palette, range frames, sparklines and more}
@@ -54,23 +54,23 @@ library(infereportR)
 
 `palette` is an argument of `theme_figure()`, of every layer and builder, of
 `report_figure()`, `save_figure_set()` and `check_figure()`. It is resolved
-together with `mode` by one internal resolver, so a figure never names a color.
+together with `mode` by one internal resolver, so a figure never names a colour.
 
-| `palette` | Colors | Use |
+| `palette` | Colours | Use |
 |---|---|---|
-| `"onebit"` (default) | ink, paper | unchanged behavior |
+| `"onebit"` (default) | ink, paper | unchanged behaviour |
 | `"grey"` | ink, paper, one grey `#999999` | context, units, sources, context lines |
 | `"tufte"` | as `"grey"`, plus red and green | red: the first or last value and the one series to watch; green: highs and lows |
 
 Red and green are `#B3202A` and `#2E7D32` on white, `#E5484D` and `#5DB760`
 on black. Tufte used blue for the extremes; Bleisatz keeps to one pair of
-colors. In `"onebit"` the grey is ink drawn as a hairline and red and green
+colours. In `"onebit"` the grey is ink drawn as a hairline and red and green
 fall back to ink, so a figure written for `"tufte"` still reads in two values.
 `scale_colour_palette()` maps levels to these roles, and `check_figure()`
-checks the colors against the palette the figure was drawn in (the row keeps
+checks the colours against the palette the figure was drawn in (the row keeps
 its name `two_values`).
 
-```{r palette, fig.width = mm(64), fig.height = mm(44)}
+```{r palette, fig.width = mm(64), fig.height = mm(44), fig.alt = "Three lines of a score over six weeks: a grey line rising for context, a green line with a peak in week four and a red line falling."}
 d <- data.frame(x = rep(1:6, 3), y = c(1:6, 6:1, c(2, 3, 3, 4, 3, 2)),
                 g = rep(c("context", "watch", "range"), each = 6))
 p <- ggplot(d, aes(x, y, colour = g)) +
@@ -96,7 +96,7 @@ carry both margins. The dashes lie outside the panel: switch clipping off,
 drop the ticks and move the axis text a little away. The figure below has
 both: the frame on the left, the dashes on the bottom.
 
-```{r rangeframe, fig.width = mm(64), fig.height = mm(44)}
+```{r rangeframe, fig.width = mm(64), fig.height = mm(44), fig.alt = "Scatter plot of fuel economy against weight: the y axis is a line only from the smallest to the largest value, and the x axis is a row of dashes, one per car."}
 ggplot(mtcars, aes(wt, mpg)) +
   geom_point(size = 0.8) +
   geom_rangeframe(sides = "l") +
@@ -107,7 +107,9 @@ ggplot(mtcars, aes(wt, mpg)) +
   labs(x = "Weight (1000 lb)", y = "Fuel economy (mpg)") +
   theme_figure("slide", axes = "range") +
   theme(axis.ticks.x = element_blank(),
-        axis.text.x = element_text(margin = margin(t = 2.2, unit = "mm")))
+        axis.text.x = element_text(margin = margin(t = 2.2, unit = "mm")),
+        # room for the label of the largest value, which ends beyond the panel
+        plot.margin = margin(1, 5, 1, 1, unit = "mm"))
 ```
 
 ## Quartile plot
@@ -116,9 +118,9 @@ ggplot(mtcars, aes(wt, mpg)) +
 the lower quartile, another from the upper quartile to the maximum, and a dot
 at the median. The gap is the interquartile range. The five numbers are
 geometry (`stats::quantile()`, type 7) and no number is printed; quartiles
-reported as text come from finalized results through the reporting functions.
+reported as text come from finalised results through the reporting functions.
 
-```{r quartiles, fig.width = mm(64), fig.height = mm(44)}
+```{r quartiles, fig.width = mm(64), fig.height = mm(44), fig.alt = "Quartile plot of dried weight for three groups: a dot for each median, vertical lines for the two outer quarters and a gap for the middle half, with the observations as grey dots beside them."}
 ggplot(PlantGrowth, aes(group, weight)) +
   geom_rangeframe(sides = "l") +
   geom_point(aes(x = as.numeric(group) + 0.2), colour = "#999999", size = 0.6) +
@@ -130,18 +132,18 @@ ggplot(PlantGrowth, aes(group, weight)) +
 
 ## Paper grid
 
-Bars need no frame, no axis line and no ticks: grid lines in the color of the
+Bars need no frame, no axis line and no ticks: grid lines in the colour of the
 paper run through the bars, where a scale is needed. `theme_figure(grid =
 "paper")` draws them from the theme, on top of every layer.
 `geom_papergrid()` draws the same lines as a layer, so text added after it
 stays on top; pair it with `theme_figure(axes = "none")`.
 
-```{r papergrid, fig.width = mm(64), fig.height = mm(44)}
+```{r papergrid, fig.width = mm(64), fig.height = mm(44), fig.alt = "Four black bars of 12, 21, 30 and 26 percent by diet, cut by white horizontal lines at 10, 20 and 30 percent, without axis lines."}
 counts <- data.frame(diet = c("1", "2", "3", "4"), pct = c(12, 21, 30, 26))
 ggplot(counts, aes(diet, pct)) +
-  geom_col(width = 0.6) +
+  geom_col(width = 0.6, fill = "black") +
   scale_y_continuous(breaks = c(10, 20, 30), labels = c("10%", "20%", "30%"),
-                     expand = c(0, 0)) +
+                     expand = expansion(mult = c(0, 0.06))) +
   labs(x = "Diet", y = NULL) +
   theme_figure("slide", grid = "paper")
 ```
@@ -153,7 +155,7 @@ sides at the height of their values, spaced so that close values never
 overlap, and the slope is the change. The values are written by the
 package's formatting functions.
 
-```{r slopegraph, fig.width = mm(86), fig.height = mm(44)}
+```{r slopegraph, fig.width = mm(86), fig.height = mm(44), fig.alt = "Slopegraph of mean chick weight from day 0 to day 21 for four diets, with names and values at both ends of each line; diet 3, the largest gain, is red."}
 cw <- ChickWeight[ChickWeight$Time %in% c(0, 21), ]
 s <- aggregate(weight ~ Diet + Time, data = cw, FUN = mean)
 slopes <- data.frame(diet = paste("Diet", levels(cw$Diet)),
@@ -171,7 +173,7 @@ interquartile range lies behind the line (dotted rules in `"onebit"`). With
 `palette = "tufte"` the last value is red and the extremes green, in the line
 and in the numbers.
 
-```{r sparklines, fig.width = mm(86), fig.height = mm(44)}
+```{r sparklines, fig.width = mm(86), fig.height = mm(44), fig.alt = "Table of four sparklines, one per diet, of median chick weight over 21 days with a grey band for the quartiles; the peak is marked in green and the last value in red, with the numbers beside each line."}
 q <- aggregate(weight ~ Diet + Time, data = ChickWeight,
                FUN = function(v) stats::quantile(v, c(0.25, 0.5, 0.75)))
 q <- data.frame(diet = paste("Diet", q$Diet), day = q$Time,
@@ -194,12 +196,12 @@ sparkline_tex(q$md[q$diet == "Diet 1"], at = unique(q$day), width = "5em",
 ## Context in grey
 
 `stat_context()` draws every unit as a thin line for context and a summary, the
-median by default, in ink on top, separated by a casing in the paper color.
+median by default, in ink on top, separated by a casing in the paper colour.
 Map `group` to the unit and `series` (with `linetype`) to the strata; the
 series named in `highlight` is red with `palette = "tufte"`. In `"onebit"`
 the context lines are ink hairlines.
 
-```{r context, fig.width = mm(86), fig.height = mm(44)}
+```{r context, fig.width = mm(86), fig.height = mm(44), fig.alt = "Weight of every chick of diets 1 and 3 over 21 days as thin grey lines, with the median of diet 1 as a solid black line and the median of diet 3 as a dashed red line on top."}
 cw2 <- ChickWeight[ChickWeight$Diet %in% c("1", "3"), ]
 ggplot(cw2, aes(Time, weight, group = Chick, series = Diet, linetype = Diet)) +
   stat_context(highlight = "3", palette = "tufte") +
@@ -208,6 +210,35 @@ ggplot(cw2, aes(Time, weight, group = Chick, series = Diet, linetype = Diet)) +
   labs(x = "Days since birth", y = "Weight (g)") +
   theme_figure("slide", axes = "range", palette = "tufte")
 ```
+
+## Grey in the other layers
+
+The grey follows one rule in every layer: grey marks context, what helps to
+read the data without being a value or a result to read; ink marks the data,
+the summaries and results, and every name and number. With `palette = "grey"`
+or `"tufte"`:
+
+| Layer | Grey (context) | Ink |
+|---|---|---|
+| `theme_figure()` | grid lines | axes, axis text, titles |
+| `report_figure()` | the raw observations | means, intervals, labels |
+| `stat_compare()` | the bracket, bar and tips | the label |
+| `stat_ecdf_guides()` | guide and drop lines, the guide label | curve labels |
+| `stat_paired()` | the line and points of each unit | the mean line, its points, the label |
+| `figure_forest()` | the null line | estimates, intervals, text columns |
+| `stat_context()` | the context lines | the summary |
+| `figure_slopegraph()` | lines not highlighted, the note | names and values |
+| `figure_sparklines()` | the band, the units | lines and numbers |
+
+The other layers draw data, results or the names of data, and stay ink:
+`stat_means()`, `stat_omnibus()`, `stat_correlation()` (label, fitted line
+and band), `geom_endlabel()` (end labels have no leader line),
+`stat_stacklabel()`, `figure_correlation_matrix()` and the hatch fills. In
+`"onebit"` every grey part is ink at its usual weight, so a figure stays
+exactly two-valued and looks as it always did. A `colour` given to a layer
+applies to its context too; `line_colour` (brackets), `guide_colour` (ECDF
+guides) and `unit_colour` (paired units) set the context alone, and
+`check_figure()` checks these colours as well.
 
 ## Margin slot and ET Book
 
@@ -227,6 +258,18 @@ Tufte's palette, `light-grey` and `dark-grey` with the grey only, and
 
 ```{r tufte-gallery, eval = FALSE}
 figure_gallery(file.path("figures", "tufte"), set = "tufte", png = TRUE)
+```
+
+Decks and documents set with `font=c64` look for the C64 Tufte set in
+`figures/c64/tufte/`. `font = "c64"` draws it: every piece of text in C64 Pro
+Mono at 0.72 times the Plex size, in one weight, the y title above the axis,
+the short axis labels of the margin variants, the characters the font lacks
+typed out (`ISS >= 25`), and the VIC-II grey, red and green in place of
+Tufte's. The font is not part of the package; without it the set falls back
+to `figure_font("mono")` at the Plex sizes, as `char_figure()` does.
+
+```{r tufte-gallery-c64, eval = FALSE}
+figure_gallery(file.path("figures", "c64", "tufte"), set = "tufte", font = "c64")
 ```
 
 The images below are the light folder, rendered by the package with

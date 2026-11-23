@@ -26,7 +26,7 @@
   if (isTRUE(l10n_info()[["UTF-8"]])) "\u00d7" else "x"
 }
 
-#' Correlation matrix without color
+#' Correlation matrix without colour
 #'
 #' Runs one explicitly named correlation procedure of 'infercalcR' for every
 #' pair of variables and draws the matrix in two values. Above the diagonal,
@@ -52,7 +52,10 @@
 #'   every numeric column.
 #' @param method The 'infercalcR' method id. Required.
 #' @param digits Significant digits of the displayed values.
-#' @param labels Variable labels for the diagonal; `vars` by default.
+#' @param labels Variable labels for the diagonal; `vars` by default. The
+#'   cells are square and the labels are neither shrunk nor wrapped: keep
+#'   them about as short as the cell is wide (at 86 x 44 mm with four
+#'   variables, six characters).
 #' @param mode `"light"` (black on white) or `"dark"` (white on black).
 #' @param transparent If `TRUE`, no background is drawn.
 #' @param base_size Base font size in points.
@@ -127,8 +130,8 @@ figure_correlation_matrix <- function(data, vars = NULL, method, digits = 2L, la
   diag <- data.frame(x = seq_len(k), y = k + 1 - seq_len(k), label = labels,
                      stringsAsFactors = FALSE)
 
-  size <- .ir_label_size_pt / ggplot2::.pt
-  sans <- figure_font("sans")
+  size <- .ir_label_pt() / ggplot2::.pt
+  sans <- .ir_sans_family()
   ink <- m$ink
   p <- ggplot2::ggplot()
   if (nrow(circles)) {

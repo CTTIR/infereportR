@@ -87,8 +87,10 @@ the mode of \code{\link[=theme_figure]{theme_figure()}}.}
 marks stay empty); passed by \code{\link[=report_figure]{report_figure()}} with \code{mode}.}
 
 \item{palette}{\code{"onebit"} (default), \code{"grey"} or \code{"tufte"}, as in
-\code{\link[=theme_figure]{theme_figure()}}. The layer draws in ink in every palette; the argument
-keeps the interface of the figure layer uniform.}
+\code{\link[=theme_figure]{theme_figure()}}. With \code{"grey"} and \code{"tufte"} the bracket (bar and tips)
+is context and drawn in grey, the label in ink; with \code{"onebit"} both are
+ink. A \code{colour} given in \code{...} applies to both, unless \code{line_colour} is
+given as well.}
 
 \item{na.rm}{If \code{TRUE}, missing values are removed silently by the geom.}
 }
@@ -100,7 +102,7 @@ row), \code{.ir_result} (the family result) and \code{.ir_result_id}.
 \description{
 Compares x groups pairwise with an explicitly named two-sample procedure
 of 'infercalcR', adjusts the comparison family as declared, and draws one
-bracket per comparison, labeled with display strings of \code{\link[=report_table]{report_table()}}. Each
+bracket per comparison, labelled with display strings of \code{\link[=report_table]{report_table()}}. Each
 panel is its own family, so facets work.
 }
 \details{
@@ -115,7 +117,9 @@ must be declared whenever more than one comparison is drawn (\code{"none"} is
 allowed). With explicit \code{comparisons} this is checked when the layer is
 created; with \code{reference} or all pairs, when the plot is built, where
 ggplot2 reports it with the infereportR condition as parent. Rows with
-non-finite x or y are dropped before the call.
+non-finite x or y are dropped before the call. In a panel where a level of
+a pair has no observations (for example a level missing from one facet),
+that pair is skipped and the panel's family holds the remaining pairs.
 
 Bracket i (in pair order) sits at \code{top + (first + (i - 1) * step) * range}
 of the panel's finite y values, with tips of \code{tip * range}. One invisible
@@ -123,6 +127,18 @@ headroom row per panel, at \code{top + (first + (k - 1 + headroom) * step) * ran
 is never clipped; it is marked \code{headroom = TRUE} in the layer data and not
 drawn.
 }
+\section{Transformed scales}{
+
+Like every 'ggplot2' stat, the layer computes after the scales have
+transformed the data. With \code{scale_y_log10()} the procedure therefore runs
+on the log10 values, and its estimates, intervals and p-values are those
+of the transformed values, also in \code{\link[=figure_table]{figure_table()}} and
+\code{\link[=inference_results]{inference_results()}}; say so in the caption. To analyse the original
+values and change only the drawing, transform the coordinates instead:
+\code{ggplot2::coord_trans(y = "log10")} (\code{coord_transform()} from 'ggplot2'
+4.0).
+}
+
 \examples{
 library(ggplot2)
 ggplot(PlantGrowth, aes(group, weight)) +

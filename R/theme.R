@@ -3,7 +3,7 @@
 #' A complete 'ggplot2' theme for figures in APA-style papers and on Bleisatz
 #' slides. It is built on [ggplot2::theme_classic()] and then modified so that
 #' the figure is strictly black and white: all text and lines are black, all
-#' backgrounds are white without an outline, and there is no gray anywhere.
+#' backgrounds are white without an outline, and there is no grey anywhere.
 #'
 #' Every text element resolves to between 8 and 14 pt at the default
 #' `base_size = 9`: axis text, axis titles, legend text and title, strip text
@@ -16,7 +16,7 @@
 #'
 #' Axis lines are 0.5 pt, ticks are 0.4 pt hairlines of 1.1 mm drawn outside
 #' the panel. Major grid lines, when requested, are black 0.4 pt dotted lines
-#' (linetype `"13"`), so no gray is needed; minor grid lines are never drawn.
+#' (linetype `"13"`), so no grey is needed; minor grid lines are never drawn.
 #' Strip text is bold and flush left, without a strip background. Title,
 #' subtitle and caption are flush left and aligned to the whole plot.
 #'
@@ -27,7 +27,12 @@
 #'
 #' The theme only styles non-data elements. In 'ggplot2' versions with a
 #' `geom` theme element, its ink, paper and accent are also set to the mode's
-#' ink and background so that default geom colors stay black and white.
+#' ink and background so that default geom colours stay black and white. One
+#' default is left to 'ggplot2': the default fill of bars and areas
+#' (`geom_col()`, `geom_bar()`, `geom_histogram()`, `geom_area()`) is a dark
+#' grey (in 'ggplot2' 4.x a mix of ink and paper), which [check_figure()]
+#' reports under `two_values`. Set `fill`, or map it and add
+#' [scale_fill_hatch()].
 #'
 #' **Modes.** `mode = "light"` (default) draws black ink on white paper,
 #' `mode = "dark"` white ink on black, for dark Bleisatz slides
@@ -46,7 +51,7 @@
 #' **Tufte options.** `axes = "range"` drops the axis lines, so that
 #' [geom_rangeframe()] can draw them from the smallest to the largest value of
 #' the data; the ticks stay. `axes = "none"` drops axis lines and ticks.
-#' `grid = "paper"` draws horizontal grid lines in the color of the paper on
+#' `grid = "paper"` draws horizontal grid lines in the colour of the paper on
 #' top of the data (`panel.ontop`, with an empty panel background) and
 #' removes the axis lines and ticks: the lines cut through the bars, where a
 #' scale is needed. Use it for bar charts; since the theme grid lies above
@@ -62,7 +67,7 @@
 #'   the panel), `"right"`, `"bottom"` or `"none"`.
 #' @param grid Major grid lines: `"none"` (default), `"y"` (horizontal lines),
 #'   `"x"` (vertical lines), `"xy"` (both) or `"paper"` (horizontal lines in
-#'   the paper color, drawn above the data; no axis lines, no ticks).
+#'   the paper colour, drawn above the data; no axis lines, no ticks).
 #' @param border If `TRUE`, draw a black rectangle without fill around the
 #'   panel.
 #' @param mode `"light"` (default, black on white) or `"dark"` (white on
@@ -99,6 +104,8 @@ theme_figure <- function(target = c("paper", "slide"), base_size = 9, base_famil
                          mode = "light", transparent = FALSE, palette = "onebit",
                          axes = c("full", "range", "none")) {
   target <- .ir_check_choice(target, c("paper", "slide"), "target")
+  # The C64 type of the Tufte set scales the default size (see figure_gallery()).
+  if (missing(base_size)) base_size <- base_size * .ir_type()$scale
   .ir_check_number(base_size, "base_size")
   if (base_size <= 0) .ir_abort("base_size must be a positive number")
   if (!is.null(base_family)) .ir_check_string(base_family, "base_family")
@@ -114,10 +121,10 @@ theme_figure <- function(target = c("paper", "slide"), base_size = 9, base_famil
                      format(base_size), format(.ir_text_min_pt), format(.ir_text_max_pt)),
              "apa_text_size")
   }
-  if (is.null(base_family)) base_family <- figure_font("sans")
+  if (is.null(base_family)) base_family <- .ir_sans_family()
 
   axis_title_family <- base_family
-  if (target == "slide" && isTRUE(.ir_has_font("IBM Plex Sans Condensed"))) {
+  if (target == "slide" && !.ir_type_c64() && isTRUE(.ir_has_font("IBM Plex Sans Condensed"))) {
     axis_title_family <- "IBM Plex Sans Condensed"
   }
   margin_mm <- if (target == "slide") 1 else 2

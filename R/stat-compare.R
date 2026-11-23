@@ -20,6 +20,10 @@ StatCompare <- ggplot2::ggproto("StatCompare", ggplot2::Stat,
     pairs <- .ir_compare_pairs(comparisons, reference, levels)
     .ir_check_adjust(adjust, length(pairs))
     data <- .ir_finite_xy(data)
+    # A pair is compared only where both of its levels have observations in
+    # this panel: a level missing from one facet is not a comparison there.
+    present <- levels[unique(as.integer(data$x))]
+    pairs <- Filter(function(pair) all(pair %in% present), pairs)
     if (!nrow(data) || !length(pairs)) return(.ir_compare_empty())
     id <- .ir_result_id("compare", method, panel)
     spec <- .ir_spec(method, alternative = alternative, conf.level = conf.level)
@@ -143,7 +147,7 @@ StatCompare <- ggplot2::ggproto("StatCompare", ggplot2::Stat,
 #'
 #' Compares x groups pairwise with an explicitly named two-sample procedure
 #' of 'infercalcR', adjusts the comparison family as declared, and draws one
-#' bracket per comparison, labeled with display strings of [report_table()]. Each
+#' bracket per comparison, labelled with display strings of [report_table()]. Each
 #' panel is its own family, so facets work.
 #'
 #' For a pair `c(A, B)` the estimand is B minus A: the values of B are passed
@@ -157,7 +161,9 @@ StatCompare <- ggplot2::ggproto("StatCompare", ggplot2::Stat,
 #' allowed). With explicit `comparisons` this is checked when the layer is
 #' created; with `reference` or all pairs, when the plot is built, where
 #' ggplot2 reports it with the infereportR condition as parent. Rows with
-#' non-finite x or y are dropped before the call.
+#' non-finite x or y are dropped before the call. In a panel where a level of
+#' a pair has no observations (for example a level missing from one facet),
+#' that pair is skipped and the panel's family holds the remaining pairs.
 #'
 #' Bracket i (in pair order) sits at `top + (first + (i - 1) * step) * range`
 #' of the panel's finite y values, with tips of `tip * range`. One invisible
@@ -165,6 +171,16 @@ StatCompare <- ggplot2::ggproto("StatCompare", ggplot2::Stat,
 #' range` for k brackets, trains the y scale so the label of the top bracket
 #' is never clipped; it is marked `headroom = TRUE` in the layer data and not
 #' drawn.
+#'
+#' @section Transformed scales:
+#' Like every 'ggplot2' stat, the layer computes after the scales have
+#' transformed the data. With `scale_y_log10()` the procedure therefore runs
+#' on the log10 values, and its estimates, intervals and p-values are those
+#' of the transformed values, also in [figure_table()] and
+#' [inference_results()]; say so in the caption. To analyse the original
+#' values and change only the drawing, transform the coordinates instead:
+#' `ggplot2::coord_trans(y = "log10")` (`coord_transform()` from 'ggplot2'
+#' 4.0).
 #'
 #' @param mapping,data,inherit.aes As in [ggplot2::layer()].
 #' @param ... Further parameters passed to the geom, such as `linewidth`.
@@ -205,8 +221,10 @@ StatCompare <- ggplot2::ggproto("StatCompare", ggplot2::Stat,
 #'   marks stay empty); passed by [report_figure()] with `mode`.
 #' @param na.rm If `TRUE`, missing values are removed silently by the geom.
 #' @param palette `"onebit"` (default), `"grey"` or `"tufte"`, as in
-#'   [theme_figure()]. The layer draws in ink in every palette; the argument
-#'   keeps the interface of the figure layer uniform.
+#'   [theme_figure()]. With `"grey"` and `"tufte"` the bracket (bar and tips)
+#'   is context and drawn in grey, the label in ink; with `"onebit"` both are
+#'   ink. A `colour` given in `...` applies to both, unless `line_colour` is
+#'   given as well.
 #' @return A ggplot2 layer. The computed data has columns `x`, `xend`, `y`,
 #'   `yend`, `label`, `tip`, `headroom` (`TRUE` for the invisible headroom
 #'   row), `.ir_result` (the family result) and `.ir_result_id`.
@@ -254,6 +272,10 @@ stat_compare <- function(mapping = NULL, data = NULL, ..., method, comparisons =
                    first = first, step = step, tip_length = tip, headroom_steps = headroom,
                    na.rm = na.rm),
               .ir_text_params(dots, text_size, family, m$ink), dots)
+  # The bracket is context: the palette grey, unless a colour is given.
+  if (!any(c("colour", "color", "line_colour", "line_color") %in% names(dots))) {
+    params$line_colour <- m$grey
+  }
   layer <- ggplot2::layer(stat = StatCompare, data = data, mapping = mapping,
                           geom = GeomBracket, position = "identity", show.legend = FALSE,
                           inherit.aes = inherit.aes, params = params)

@@ -4,9 +4,9 @@ type: software
 title: 'infereportR: Tables, Text and Figures for Statistical Results'
 authors:
 - family-names: 'Heller'
-  given-names: 'Raban'
+  given-names: 'R.'
   affiliation: Ulm University
-version: 0.2.0
+version: 0.3.0
 doi: 10.5281/zenodo.24426380
 repository-code: https://github.com/CTTIR/infereportR
 url: https://cttir.github.io/infereportR/
