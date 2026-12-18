@@ -37,10 +37,10 @@ knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 5, fig.height
   dev = if (requireNamespace("ragg", quietly = TRUE)) "ragg_png" else "png")
 ```
 
-The inference layers of infereportR draw statistics but do not compute them:
-they run named infercalcR procedures and label the results with the
-reporting functions of the package. Every estimate, interval, test statistic,
-p-value and adjustment comes from `infercalcR::run_inference()` and
+The inference layers of infereportR display the statistics. For the
+calculations, they call named infercalcR procedures and then label the results
+with the reporting functions of the package. Every estimate, interval, test
+statistic, p-value and adjustment comes from `infercalcR::run_inference()` and
 `infercalcR::adjust_inference()`, and every number in a label is a display
 string from `report_table()`. The layers choose positions, draw the geometry
 and keep the complete result objects with the figure, so that they can be
@@ -127,16 +127,17 @@ base +
 
 ### Correlations
 
-`stat_correlation()` runs one correlation per panel and labels the coefficient,
-its interval and the p-value. The methods are `"correlation_pearson"`,
-`"correlation_spearman"` and `"correlation_kendall"`. With `fit = TRUE` it also
-draws the fitted mean line of infercalcR's linear prediction model
-(`prediction_model_linear`) with its pointwise confidence band from
-`infercalcR::predict_inference(interval = "mean")`, as dotted lines without fill.
-The fit treats every row as an independent unit, and the line is never fitted
-with `lm()` directly. With `fit = TRUE` the function returns two layers, which
-`+` adds together. The label stands top left by default; the association is
-negative here, so it is moved to the free top right corner.
+`stat_correlation()` runs one correlation per panel and labels the
+coefficient, its interval and the p-value. The methods are
+`"correlation_pearson"`, `"correlation_spearman"` and `"correlation_kendall"`.
+With `fit = TRUE` it also draws the fitted mean line of infercalcR's linear
+prediction model (`prediction_model_linear`) with its pointwise confidence
+band from `infercalcR::predict_inference(interval = "mean")`, as dotted lines
+without fill. The fit treats every row as an independent unit, and the line is
+never fitted with `lm()` directly. With `fit = TRUE` the function returns two
+layers, which `+` adds together. By default, the label is placed in the upper
+left corner. Given the negative association in this example, it is moved to
+the unoccupied upper right corner.
 
 ```{r correlation, fig.alt = "Fuel economy against weight for 32 cars, with a solid fitted line, two dotted confidence lines and a label giving Pearson's r, its interval and the p-value."}
 ggplot(mtcars, aes(wt, mpg)) +
@@ -173,13 +174,13 @@ points here, so that ggplot2 has data to train the position scales on.
 `stat_paired()` draws a design with two measurements per unit, such as before
 and after: x is discrete with exactly two levels (first "before", second
 "after"), and the new aesthetic `id` names the unit. The layer runs one paired
-procedure per panel, `"t_means_paired"` or `"signed_rank_wilcoxon"`, on the units
-with both values, so the contrast is after minus before. It draws one thin line
-per unit, open points at both ends, the two level means joined by a heavy line
-and, right of the second level, a label with the change, its interval and the
-p-value. The means are geometry; every printed number is a `report_table()`
-display string. Here are the two drugs of the sleep data of Student (1908),
-given to the same ten people:
+procedure per panel, `"t_means_paired"` or `"signed_rank_wilcoxon"`, on the
+units with both values, so the contrast is after minus before. It draws one
+thin line per unit, open points at both ends, the two level means joined by a
+heavy line and, right of the second level, a label with the change, its
+interval and the p-value. The means are geometry; every printed number is a
+`report_table()` display string. In the sleep data of Student (1908), both
+drugs were administered to the same ten people:
 
 ```{r paired, fig.width = 4.2, fig.alt = "Slopegraph of extra sleep under drug 1 and drug 2: one thin line per person, a heavy line joining the two means and a label with the mean change in hours, its confidence interval and the p-value."}
 sleep_long <- transform(sleep, drug = factor(group, labels = c("Drug 1", "Drug 2")))
@@ -202,8 +203,9 @@ adding a layer. `figure_forest()` takes a named list of infercalcR results,
 one contrast each, and draws a forest plot laid out for a slide slot
 (`slot = "slide_full"`, 134 x 44 mm, by default): a label, n and the estimate
 with its interval as text columns, square markers with area proportional to n
-and a dotted line at the null value. Here the tooth growth difference between
-orange juice and ascorbic acid, overall and per dose:
+and a dotted line at the null value. The difference in tooth growth between
+orange juice and ascorbic acid is estimated both overall and separately for
+each dose:
 
 ```{r forest, fig.width = 134 / 25.4, fig.height = 44 / 25.4, fig.alt = "Forest plot with four rows, all doses and the three doses, each with n, a square marker with a horizontal confidence interval and the difference with its interval as text; a dotted vertical line marks no difference."}
 welch <- infercalcR::method_spec("t_means_two_independent_welch")
@@ -270,10 +272,10 @@ catch them with `tryCatch()`.
 
 ## Facets: one analysis per panel
 
-Every panel is its own analysis: `stat_means()` estimates per panel and x level,
-`stat_compare()` forms one comparison family per panel, and `stat_omnibus()` and
-`stat_correlation()` run once per panel. Here each supplement has its own Holm
-family of three dose comparisons:
+Every panel is its own analysis: `stat_means()` estimates per panel and x
+level, `stat_compare()` forms one comparison family per panel, and
+`stat_omnibus()` and `stat_correlation()` run once per panel. For each
+supplement, the three dose comparisons constitute a separate Holm family:
 
 ```{r facets, fig.width = 6.5, fig.height = 3.5, fig.alt = "Tooth length by vitamin C dose in two panels, orange juice and ascorbic acid; each panel shows means with intervals and three brackets with Holm-adjusted p-values."}
 tooth <- ToothGrowth
@@ -325,9 +327,9 @@ tab[tab$figure_layer == 3, c("figure_panel", "contrast", "estimate_display",
 
 ## The `report_figure()` bundle
 
-`report_figure()` adds the theme, the black-and-white scales, the raw
-observations, the means and the tests you name, in one call. It adds no test
-unless its procedure is named:
+In a single call, `report_figure()` adds the theme, black-and-white scales,
+raw observations, means and specified tests. It adds no test unless its
+procedure is named:
 
 ```{r bundle, fig.alt = "Plant weights with means, a one-way analysis of variance label and two Holm-adjusted comparisons with the control."}
 bundle <- ggplot(PlantGrowth, aes(group, weight)) +
@@ -345,9 +347,9 @@ the omnibus label at the top of the panel clears the top bracket label.
 ## Precomputed results with `stat_inference()`
 
 Results computed elsewhere can be drawn on the same figure with
-`stat_inference()`, which takes a finished result and explicit
-bracket positions. Here infercalcR runs a Brunner-Munzel test of `trt2` against
-`trt1`:
+`stat_inference()`, which takes a finished result and explicit bracket
+positions. In this example, infercalcR performs a Brunner-Munzel test
+comparing `trt2` with `trt1`:
 
 ```{r precomputed, fig.alt = "Plant weights with means and one bracket between the two treatment groups, labeled with the p-value of a Brunner-Munzel test computed before plotting."}
 pg <- PlantGrowth

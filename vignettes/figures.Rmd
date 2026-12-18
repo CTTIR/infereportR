@@ -38,10 +38,10 @@ knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 5, fig.height
 ```
 
 The figure layer of infereportR is a ggplot2 extension for black-and-white
-figures. This vignette
-covers the parts that do not compute statistics: the theme for papers and
-slides, the scales that replace colour, end labels, size presets with export,
-light and dark modes, and the APA audit. The inference layers have their own vignette,
+figures. The following components do not perform statistical calculations: the
+theme for papers and slides, the scales that replace colour, end labels, size
+presets with export, light and dark modes, and the APA audit. The inference
+layers have their own vignette,
 `vignette("inference-layers", package = "infereportR")`. All examples use data
 sets that ship with R and run offline.
 
@@ -129,9 +129,9 @@ ggplot(four, aes(diet, weight, fill = diet)) +
 ## End labels instead of a legend
 
 `geom_endlabel()` writes each group's label next to its last point, so lines
-can be identified without a legend or colour. The labels sit outside the data,
-so leave room for them: switch clipping off and widen the right margin, or
-expand the x scale.
+can be identified without a legend or colour. As the labels lie outside the
+data, additional space is required. Either disable clipping and widen the
+right margin or expand the x scale.
 
 ```{r endlabel, fig.alt = "Four lines of mean chick weight over 21 days, one per diet, in different line types, each labeled at its right end."}
 chicks <- aggregate(weight ~ Diet + Time, data = ChickWeight, FUN = mean)

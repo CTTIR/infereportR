@@ -39,9 +39,9 @@ knitr::opts_chunk$set(collapse = TRUE, comment = "#>", dpi = 96,
 mm <- function(x) x / 25.4
 ```
 
-Version 1.3 of the Bleisatz theme makes every aspect of Edward Tufte's design
-an option of its own, and the figure layer of infereportR follows it. Each
-option is opt-in: without it a figure is the same strict black-and-white
+In version 1.3 of the Bleisatz theme, each aspect of Edward Tufte's design can
+be selected individually. The same applies to the figure layer of infereportR.
+Each option is opt-in: without it a figure is the same strict black-and-white
 Bleisatz figure as before. This vignette takes the options one by one, each
 with a small figure, and ends with the Tufte set of the Bleisatz gallery.
 
@@ -93,8 +93,8 @@ lines and keeps the ticks, and breaks at the extremes complete it.
 `geom_dotdash()` goes one step further and draws each axis as one dash per
 observation, a rug outside the panel where the axis would be, so the axes
 carry both margins. The dashes lie outside the panel: switch clipping off,
-drop the ticks and move the axis text a little away. The figure below has
-both: the frame on the left, the dashes on the bottom.
+drop the ticks and move the axis text a little away. Both features are shown
+in the figure, with the frame on the left and the dashes at the bottom.
 
 ```{r rangeframe, fig.width = mm(64), fig.height = mm(44), fig.alt = "Scatter plot of fuel economy against weight: the y axis is a line only from the smallest to the largest value, and the x axis is a row of dashes, one per car."}
 ggplot(mtcars, aes(wt, mpg)) +

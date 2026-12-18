@@ -37,11 +37,11 @@ knitr::opts_chunk$set(collapse = TRUE, comment = "#>",
   dev = if (requireNamespace("ragg", quietly = TRUE)) "ragg_png" else "png")
 ```
 
-Character mode redraws a ggplot on a grid of monospaced characters, the way
-home computers of the 1980s drew charts on a text screen. The grid prints as
-text in the console, and `char_figure()` turns it back into a ggplot of glyphs
-that can be saved as a figure, in black and white, in the colours of a
-Commodore 64 screen or as that screen in two values.
+In character mode, a ggplot is redrawn on a grid of monospaced characters, as
+on the text displays of home computers in the 1980s. The grid prints as text
+in the console, and `char_figure()` turns it back into a ggplot of glyphs that
+can be saved as a figure, in black and white, in the colours of a Commodore 64
+screen or as that screen in two values.
 
 ```{r packages}
 library(ggplot2)
@@ -78,9 +78,10 @@ flipped, polar or transformed coordinates are errors of class
 
 ### Several series
 
-Series are told apart by glyph, never by colour. The key comes from the first
-discrete scale among `fill`, `colour`, `shape` and `linetype` with at least two
-breaks, and the legend under the grid shows each series' glyph:
+Series are told apart by glyph, never by colour. The key is derived from the
+first discrete scale among `fill`, `colour`, `shape` and `linetype` with at
+least two breaks. The legend below the grid identifies the glyph assigned to
+each series:
 
 ```{r series, comment = "", collapse = FALSE}
 diets <- aggregate(weight ~ Diet + Time, data = ChickWeight, FUN = mean,
@@ -198,11 +199,11 @@ file.exists(out)
 ### Filling a slide slot
 
 With `slot`, a size preset of `figure_size()`, the figure takes the slot's
-width and height. The number of rows is then the largest that fits the slot
-height, `READY.` included, and what is left over (less than a row) is split
-above and below the grid. In a slot, the c64 styles default to 38 columns,
-which suits `"slide_half"`. Here is the `"c64bw"` style in a half-width slot, in
-light and dark mode:
+width and height. The largest number of rows that fits the slot height is
+used, including `READY.`. The remaining space, less than one row, is divided
+between the upper and lower margins of the grid. In a slot, the c64 styles
+default to 38 columns, which suits `"slide_half"`. Here is the `"c64bw"` style
+in a half-width slot, in light and dark mode:
 
 ```{r c64bw, fig.show = "hold", out.width = "48%", fig.width = 64 / 25.4, fig.height = 44 / 25.4, dpi = 150, fig.alt = c("The chick weight chart as white upper-case characters on a black screen inside a border of black dots on white, ending with READY. and a cursor tile.", "The same screen in dark mode: the border is now white dots on black.")}
 char_figure(p, style = "c64bw", slot = "slide_half")

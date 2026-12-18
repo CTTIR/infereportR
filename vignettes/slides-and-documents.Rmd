@@ -37,21 +37,21 @@ knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
 has_cairo <- isTRUE(capabilities("cairo"))
 ```
 
-The figure layer draws every figure for a slot: 134, 86 or 64 mm wide and
-44 mm high on a slide, or 52 x 40 mm in the margin of a handout. This
-vignette turns figures into a complete **Bleisatz** slide deck and into a
-paper from the same figures. Bleisatz is a strictly black-and-white Beamer
-theme with a matching document class; both are bundled with the package
-(version 1.3), so the `.tex` files written here compile without anything
-else from the theme. Nothing in this vignette runs LaTeX: writing a deck or a
+The dimensions of each figure are determined by the slot it occupies: 134, 86
+or 64 mm wide and 44 mm high on a slide, or 52 x 40 mm in the margin of a
+handout. This vignette turns figures into a complete **Bleisatz** slide deck
+and into a paper from the same figures. Bleisatz is a strictly black-and-white
+Beamer theme with a matching document class; both are bundled with the package
+(version 1.3), so the `.tex` files written here compile without anything else
+from the theme. Nothing in this vignette runs LaTeX: writing a deck or a
 document never needs it, and compiling is a separate, optional step.
 
 ## From figure to deck
 
-A figure for a deck is best written as a function of the mode, so that a dark
-deck and inverse frames get a white-on-black version of it. The function
-takes `mode` and `transparent` (and optionally `palette`) and passes them on
-to the theme and layers, as for `save_figure_set()`:
+Define the figure as a function of the presentation mode so that a
+white-on-black version is available for a dark deck and for inverse frames.
+The function takes `mode` and `transparent` (and optionally `palette`) and
+passes them on to the theme and layers, as for `save_figure_set()`:
 
 ```{r build}
 library(infereportR)
@@ -186,9 +186,9 @@ doc <- figure_document(
 doc
 ```
 
-Giving the figure the file name it has in the deck writes the same files, so
-the talk and the paper share one figure set. `save_document()` writes the
-document like a deck:
+Using the same file name as in the slide deck produces identical files. The
+presentation and the paper can thus share a single set of figures.
+`save_document()` writes the document like a deck:
 
 ```{r save-document, eval = has_cairo}
 dir_doc <- file.path(tempdir(), "chick-paper")
