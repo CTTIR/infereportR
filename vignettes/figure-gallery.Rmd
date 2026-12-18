@@ -39,12 +39,12 @@ knitr::opts_chunk$set(collapse = TRUE, comment = "#>",
   dev = if (requireNamespace("ragg", quietly = TRUE)) "ragg_png" else "png")
 ```
 
-The Bleisatz Beamer theme comes with twelve example figures. Each one teaches
-one rule of the black-and-white system, and each is sized for one slot of a
-Bleisatz frame. `figure_gallery()` rebuilds all twelve with the figure API of
-infereportR alone, in up to four modes: light, dark and both of them on a
-transparent background. This vignette lists the figures, explains slots and
-modes, and shows how a deck switches between the sets.
+The twelve example figures supplied with the Bleisatz Beamer theme each
+illustrate one rule of the black-and-white system. Each figure is sized for a
+single slot of a Bleisatz frame. `figure_gallery()` rebuilds all twelve with
+the figure API of infereportR alone, in up to four modes: light, dark and both
+of them on a transparent background. This vignette lists the figures, explains
+slots and modes, and shows how a deck switches between the sets.
 
 ```{r packages}
 library(ggplot2)
@@ -167,8 +167,8 @@ Rscript -e 'infereportR::figure_gallery("figures")'
 
 `figure_gallery()` returns a table of the files it wrote. It writes PDF files
 by default; `png = TRUE` adds a PNG beside each PDF, at `dpi` dots per inch
-(300 by default). The full set takes a while to render, so this vignette does
-not run it.
+(300 by default). Rendering the complete set is time-consuming and is
+therefore omitted during the vignette build.
 
 ## Dark mode
 
@@ -236,9 +236,10 @@ The transparent modes contain the information only: no plot, panel or legend
 background and no background behind hatch tiles. Character figures in the
 transparent modes are glyphs only, without screen and border.
 
-Here a paired design, the sleep data of Student (1908), drawn as figure 09 is:
-one line per person, the means joined by a thick line, and the mean change with
-its confidence interval from the paired t procedure of infercalcR.
+The sleep data of Student (1908) illustrate the paired design in figure 09.
+Each line represents one person. A thick line connects the means. The mean
+change and its confidence interval are obtained using the paired t procedure
+of infercalcR.
 
 ```{r paired-build}
 sleep_long <- transform(sleep, drug = factor(group, labels = c("Drug 1", "Drug 2")))

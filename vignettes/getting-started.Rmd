@@ -36,15 +36,16 @@ resource_files:
 knitr::opts_chunk$set(collapse = TRUE, comment = "#>", dpi = 72)
 ```
 
-infereportR presents statistical results that are already finished. It turns
-them into tables, sentences for a manuscript and labels for a plot. It does not
-run tests, fit models, compute intervals or adjust p-values. Those steps belong
-to infercalcR, which stores every result in a common, plain-data format.
-infereportR reads that format through `infercalcR::result_data()` and
+In infereportR, results obtained from a completed statistical analysis are
+presented as tables, sentences for a manuscript and plot labels. It does not
+run tests, fit models, compute intervals or adjust p-values. Those steps
+belong to infercalcR, which stores every result in a common, plain-data
+format. infereportR reads that format through `infercalcR::result_data()` and
 `infercalcR::result_metadata()` and formats what it finds.
 
-This vignette walks through one result from calculation to table, text and
-plot. It uses the `PlantGrowth` data set that ships with R and runs offline.
+A single result is followed from the calculation to its presentation in a
+table, in the text and in a plot. It uses the `PlantGrowth` data set that
+ships with R and runs offline.
 
 ```{r packages}
 library(infercalcR)
@@ -71,8 +72,9 @@ welch <- run_inference(
 welch
 ```
 
-The estimate is the difference in means, `x` minus `y`, here `trt2` minus
-`ctrl`. All numbers are now final. Every step below only reads them.
+The estimate is the difference in means, calculated as `x` minus `y`, in this
+example `trt2` minus `ctrl`. All numbers are now final. Every step below only
+reads them.
 
 ## Report a table
 
@@ -132,10 +134,10 @@ cat(report_text(welch, style = "estimate_ci_p"), sep = "\n")
 cat(report_text(welch, style = "p"), sep = "\n")
 ```
 
-A template inserts stored fields into your own wording. The supported fields
-are `estimate`, `ci`, `p`, `statistic`, `method`, `estimand`, `contrast`,
-`status` and `n`. Templates are substituted, never evaluated, and an unknown
-field is an error:
+A template inserts the stored fields into a sentence specified by the author.
+The supported fields are `estimate`, `ci`, `p`, `statistic`, `method`,
+`estimand`, `contrast`, `status` and `n`. Templates are substituted, never
+evaluated, and an unknown field is an error:
 
 ```{r text-template}
 cat(report_text(welch,

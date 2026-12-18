@@ -36,12 +36,12 @@ resource_files:
 knitr::opts_chunk$set(collapse = TRUE, comment = "#>", dpi = 72)
 ```
 
-A study often reports several related comparisons. Whether their p-values are
-adjusted, and over which set of hypotheses, is part of the analysis and is
-decided in infercalcR. infereportR then shows the stored raw or adjusted
-values and keeps the definition of the family attached to every table, text
-and plot label. This vignette uses the `PlantGrowth` and `ToothGrowth` data
-sets that ship with R.
+Several related comparisons are often reported within a single study. Whether
+the corresponding p-values are adjusted and which hypotheses are considered
+jointly are analytical decisions made in infercalcR. infereportR then shows
+the stored raw or adjusted values and keeps the definition of the family
+attached to every table, text and plot label. This vignette uses the
+`PlantGrowth` and `ToothGrowth` data sets that ship with R.
 
 ```{r packages}
 library(infercalcR)
@@ -101,8 +101,8 @@ report_table(family, p = "raw")[, cols]
 report_table(family, p = "adjusted")[, cols]
 ```
 
-Asking for adjusted values that were never computed is an error rather than a
-silent fallback to raw p-values:
+Requesting adjusted values that have not been computed raises an error. Raw
+p-values are never substituted silently:
 
 ```{r p-missing}
 try(report_table(unadjusted, p = "adjusted"))
@@ -176,8 +176,8 @@ base + stat_inference(family, positions, groups = levels(group),
 ```
 
 Changing the order of the axis moves the brackets but never reverses a
-contrast. Below, `trt2` is drawn first, and each label still shows the stored
-difference with its original sign, for example `trt2` minus `trt1`:
+contrast. Although `trt2` is drawn first, each label retains the original sign
+of the stored difference, for example `trt2` minus `trt1`:
 
 ```{r reordered, fig.width = 6, fig.height = 4.5, fig.alt = "The same box plots with the group order trt2, trt1, ctrl; each bracket shows the stored difference and its interval."}
 reordered <- PlantGrowth
@@ -273,8 +273,8 @@ pairwise_flipped
 ## Results per facet
 
 Results that belong to subgroups carry their subgroup key as a column, and the
-result metadata declares it in `facet_vars`. Here the two supplements in
-`ToothGrowth` are compared separately at each dose:
+result metadata declares it in `facet_vars`. The two supplements in
+`ToothGrowth` are compared separately for each dose:
 
 ```{r facets-data}
 tg <- ToothGrowth
