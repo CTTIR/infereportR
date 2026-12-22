@@ -1,5 +1,7 @@
 # infereportR <picture class="cttir-readme-logo"><source class="cttir-logo-dark-source" media="(prefers-color-scheme: dark)" srcset="man/figures/logo-dark.png" /><img src="man/figures/logo.png" align="right" alt="infereportR logo" width="120" height="139" /></picture>
 
+The Zenodo DOI `10.5281/zenodo.24426380` is reserved for `infereportR` and will resolve after publication.
+
 Tables, manuscript-ready values, ggplot annotations and black-and-white figures
 from finalised statistical results. Numerical inference belongs to
 **infercalcR**; guidance and prospective planning belong to **inferguidR**.

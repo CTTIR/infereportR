@@ -4,7 +4,7 @@ Title: Tables, Text and Figures for Statistical Results
 Version: 0.3.0
 Authors@R: person("R.", "Heller", , "raban.heller@uni-ulm.de",
     role = c("aut", "cre", "cph"),
-      comment = c(affiliation = "Ulm University"))
+      comment = c(ORCID = "0000-0001-8006-9742", affiliation = "Ulm University"))
 Description: Formats finalised statistical results as tables, text and
     figures. Results follow the common result contract of 'infercalcR';
     stored estimates, intervals, p-values and method metadata are reported
